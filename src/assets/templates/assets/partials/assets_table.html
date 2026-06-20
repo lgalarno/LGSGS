@@ -43,7 +43,7 @@
                             <a title="vendre"
                                hx-get="{% url 'wallets:wallets-htmx-requests:sell' pk=a.id %}"
                                hx-target="#htmx_frame">
-                                <i class="bi bi-bank"></i>
+                                <i class="bi bi-currency-dollar"></i>
                             </a>
                         {% endif %}
                         <a href="{{ a.get_absolute_url }}" title="modifier" class="ms-2">
