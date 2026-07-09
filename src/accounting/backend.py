@@ -30,8 +30,9 @@ def csv_to_disnat_book(file, wallet):
 
 def csv_to_book(file, wallet=None, headers=None, last_stored_element_date=None):
     file_data = file.read().decode("utf-8-sig")
-    # lines = file_data.split("\r\n")
-    lines = file_data.split("\n")
+    lines = file_data.split("\r\n")
+    if len(lines) == 1:
+        lines = file_data.split("\n")
     file_headers = lines.pop(0)
     # loop over the lines and save them in db. If error , store as string and then display
     valid, mess = validate_headers(file_headers, headers)
@@ -45,7 +46,8 @@ def csv_to_book(file, wallet=None, headers=None, last_stored_element_date=None):
     try:
         for line in lines:
             fields = line.split(",")
-            if fields == ['']:  # last line empty
+            print(fields)
+            if fields == [''] or fields[0] == '':  # last line empty
                 break
             if wallet_type == "equity":
                 fields = ['' if f == '-' else f for f in fields]  # in Disnat, sometimes '-' is used instead of empty
@@ -87,7 +89,7 @@ def csv_to_book(file, wallet=None, headers=None, last_stored_element_date=None):
                     price=float(fields[5]),
                     fees=float(fields[6]),  # Transformed in $ in the model
                 )
-            newdata.save()
+            #newdata.save()
         # update wallet balance from the new data if wallet_type == "equity"
         if wallet_type == "equity":
             book = DisnatBook.objects.filter(wallet=wallet)
