@@ -89,7 +89,7 @@ def csv_to_book(file, wallet=None, headers=None, last_stored_element_date=None):
                     price=float(fields[5]),
                     fees=float(fields[6]),  # Transformed in $ in the model
                 )
-            #newdata.save()
+            newdata.save()
         # update wallet balance from the new data if wallet_type == "equity"
         if wallet_type == "equity":
             book = DisnatBook.objects.filter(wallet=wallet)
