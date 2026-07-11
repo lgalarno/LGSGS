@@ -27,7 +27,7 @@ dependencies = [
     "cron-descriptor>=2.0.8",
     "cryptography>=48.0.0",
     "curl-cffi>=0.15.0",
-    "django==4.2.13",
+    "django==5.2.*",
     "django-celery-beat>=2.8.1",
     "django-crispy-forms>=2.5",
     "django-redis>=6.0.0",
