@@ -6,7 +6,7 @@ from crispy_forms.layout import Layout, Row, Column, Hidden, Field
 
 from .models import Wallet, Transaction, TradingPlatform, Ticker, Transfer
 
-from assets.backend import ticker_name, ticker_info
+from assets.backend import ticker_info
 
 
 class TradingPlatformForm(forms.ModelForm):

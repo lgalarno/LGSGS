@@ -1,10 +1,9 @@
-from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render, redirect, HttpResponseRedirect
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
-from django.views.generic import ListView, UpdateView, DeleteView, DetailView
+from django.views.generic import UpdateView, DeleteView, DetailView
 
-from .forms import AssetForm, AssetUpdateForm
+from .forms import AssetUpdateForm
 from .models import Asset  #, Ticker, Trader
 
 # Create your views here.

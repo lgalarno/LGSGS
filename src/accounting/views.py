@@ -1,11 +1,10 @@
-from django.conf import settings
 from django.contrib import messages
-from django.shortcuts import render, HttpResponse, reverse
-from django.utils.encoding import smart_str
+from django.http import HttpResponse
+from django.shortcuts import render
+from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
 import datetime
-import os
 
 from accounting.backend import csv_to_disnat_book, csv_to_crypto_book, disnat_books, crypto_book, crypto_for_taxes
 from wallets.models import Wallet
