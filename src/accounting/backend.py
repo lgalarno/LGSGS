@@ -355,7 +355,7 @@ def summary_disnat(book, mindate_filter=None, maxdate_filter=None) -> dict:
     index_dividendes = [i for i in range(len(type_de_transaction)) if
                         type_de_transaction[i].startswith('DIVIDENDE')]
     dividendes = type_agg.iloc[index_dividendes].sum().item()
-    retenue_impots = type_agg.loc["RETENUE D'IMPÔT"].item() if "RETENUE D'IMPÔT" in type_de_transaction else 0
+    retenue_impots = type_agg.loc["RETENUES D'IMPÔT"].item() if "IMPÔT" in type_de_transaction else 0
 
     total_revenue = profits + retenue_impots + dividendes + interets
 
