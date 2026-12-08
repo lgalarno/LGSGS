@@ -355,9 +355,10 @@ def summary_disnat(book, mindate_filter=None, maxdate_filter=None) -> dict:
     index_dividendes = [i for i in range(len(type_de_transaction)) if
                         type_de_transaction[i].startswith('DIVIDENDE')]
     dividendes = type_agg.iloc[index_dividendes].sum().item()
-    retenue_impots = type_agg.loc["RETENUES D'IMPÔT"].item() if "IMPÔT" in type_de_transaction else 0
-
-    total_revenue = profits + retenue_impots + dividendes + interets
+    index_impots = [i for i in range(len(type_de_transaction)) if
+                        "IMPÔT" in type_de_transaction[i]]
+    retenues_impots = type_agg.iloc[index_impots].sum().item()
+    total_revenue = profits + retenues_impots + dividendes + interets
 
     # Calculate % profits if full table, not for partial
     days_total = today - first_date
@@ -365,11 +366,11 @@ def summary_disnat(book, mindate_filter=None, maxdate_filter=None) -> dict:
     days_book = last_date - first_date
     if full:
         if days_total.days > 0 and cotisations > 0:
-            percent_profits_today = Decimal((profits + retenue_impots + dividendes + interets) * 100 * 365 / (days_total.days * cotisations)).quantize(Decimal("1.00"))
+            percent_profits_today = Decimal((profits + retenues_impots + dividendes + interets) * 100 * 365 / (days_total.days * cotisations)).quantize(Decimal("1.00"))
         else:
             percent_profits_today = Decimal(0).quantize(Decimal("1.00"))
         if days_book.days > 0 and cotisations > 0:
-            percent_profits_book = Decimal((profits + retenue_impots + dividendes + interets) * 100 * 365 / (
+            percent_profits_book = Decimal((profits + retenues_impots + dividendes + interets) * 100 * 365 / (
                     days_book.days * cotisations)).quantize(Decimal("1.00"))
         else:
             percent_profits_book = Decimal(0).quantize(Decimal("1.00"))
@@ -389,7 +390,7 @@ def summary_disnat(book, mindate_filter=None, maxdate_filter=None) -> dict:
         'investissement': investissement,
         'interets': interets,
         'dividendes':dividendes,
-        'retenue_impots': retenue_impots,
+        'retenues_impots': retenues_impots,
         'profits': profits,
         'percent_profits_today': percent_profits_today,
         'percent_profits_book': percent_profits_book,
